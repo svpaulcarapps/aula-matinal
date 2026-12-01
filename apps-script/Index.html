@@ -279,7 +279,7 @@ $('#bEnviar').onclick=()=>conBoton($('#bEnviar'),async()=>{
   $('#okCard').classList.remove('hidden');$('#formCard').classList.add('hidden');
   limpiarTicket();pintarHist();window.scrollTo(0,0);
 });
-$('#bOtro').onclick=()=>{$('#okCard').classList.add('hidden');$('#formCard').classList.remove('hidden');$('#fNombre').value='';$('#desde').value='';$('#hasta').value='';$('#fNombre').focus()};
+$('#bOtro').onclick=()=>{$('#okCard').classList.add('hidden');$('#formCard').classList.remove('hidden');$('#fNombre').value='';$('#desde').value=hoy();$('#hasta').value=hoy();$('#fNombre').focus()};
 
 function pintarHist(){
   const h=lee('amp_hist',[]).filter(x=>x.dias&&x.dias[x.dias.length-1]>=hoy());
@@ -376,6 +376,7 @@ async function marcar(b){
 }
 
 llenarCursos();modo();
+$('#desde').value=hoy();$('#hasta').value=hoy();
 const u=lee('amp_ultimo',null);
 if(u){$('#fTutor').value=u.tutor||'';$('#fEtapa').value=u.etapa||'Primaria';llenarCursos();$('#fCurso').value=u.curso||'';$('#fLetra').value=u.letra||'';$('#fTel').value=u.telefono||''}
 pintarHist();
